@@ -37,7 +37,7 @@ impl Plugin for Rtp {
         let max_radius = config_u64(&cfg, "max_radius", 3_000)
             .clamp(min_radius, 30_000);
         let cooldown = config_u64(&cfg, "cooldown_seconds", 300).min(86_400);
-        let attempts = config_u64(&cfg, "attempts", 24).clamp(1, 64) as usize;
+        let attempts = config_u64(&cfg, "attempts", 12).clamp(1, 32) as usize;
         let min_y = config_i64(&cfg, "min_y", -64).clamp(-64, 319);
         let max_y = config_i64(&cfg, "max_y", 319).clamp(min_y, 319);
 
@@ -92,7 +92,10 @@ impl Plugin for Rtp {
                 continue;
             }
 
-            if let Some(y) = find_safe_y(ctx, x, z, cmd.sender.dimension, min_y, max_y) {
+            if let Some(y) = find_safe_y(
+                ctx, x, z, cmd.sender.dimension, min_y, max_y,
+                origin_y.floor() as i64,
+            ) {
                 let destination = json!({
                     "player": cmd.sender.name,
                     "position": {
