@@ -163,14 +163,6 @@ fn random_offset(seed: &mut u64, min_radius: u64, max_radius: u64) -> (i64, i64)
     )
 }
 
-fn block_name(ctx: &Context, x: i64, y: i64, z: i64, dimension: i32) -> Option<String> {
-    let result = ctx.host_call("world.get_block", json!({
-        "x": x, "y": y, "z": z, "dimension": dimension
-    }));
-    result.get("error")?;
-    None
-}
-
 fn read_block(ctx: &Context, x: i64, y: i64, z: i64, dimension: i32) -> Option<String> {
     let result = ctx.host_call("world.get_block", json!({
         "x": x, "y": y, "z": z, "dimension": dimension
@@ -229,7 +221,9 @@ fn find_safe_y(
 ) -> Option<i64> {
     // Scan from the configured ceiling down; feet and head must be air,
     // while the block below must be a non-hazardous likely-solid surface.
-    for ground_y in (min_y..=max_y).rev() {
+    // Reserve two valid blocks above the ground for the player's body.
+    let top_ground_y = max_y.min(317);
+    for ground_y in (min_y..=top_ground_y).rev() {
         let feet_y = ground_y + 1;
         let head_y = ground_y + 2;
         let ground = read_block(ctx, x, ground_y, z, dimension)?;
