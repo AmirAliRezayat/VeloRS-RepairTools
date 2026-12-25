@@ -1,0 +1,20 @@
+id = "velors-repair-tools"
+name = "VeloRS Repair Tools"
+version = "1.0.0"
+api = "0.1"
+authors = ["amiralirezayat"]
+description = "Repairs the selected damageable tool with /repair."
+
+[runtime]
+kind = "native"
+entry = "libvelors_repair_tools.so"
+
+[capabilities]
+player_read = true
+player_write = true
+chat_send = true
+
+[[commands]]
+name = "repair"
+description = "Repair the damageable item in your selected hotbar slot."
+usage = "/repair"
