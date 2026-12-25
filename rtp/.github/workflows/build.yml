@@ -1,0 +1,33 @@
+name: Build VeloRS RTP
+
+on:
+  push:
+    paths:
+      - "rtp/**"
+  pull_request:
+    paths:
+      - "rtp/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build release plugin
+        working-directory: rtp
+        run: cargo build --release
+      - name: Upload plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: velors-rtp-${{ matrix.os }}
+          path: |
+            rtp/target/release/libvelors_rtp.so
+            rtp/target/release/velors_rtp.dll
+            rtp/velors-plugin.toml
+            rtp/config.default.toml
+          if-no-files-found: ignore
