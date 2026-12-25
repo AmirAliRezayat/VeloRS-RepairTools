@@ -30,3 +30,17 @@ VeloRS currently exposes item id, count and meta in the plugin inventory snapsho
 ## SDK
 
 Built against the official `velors-plugin-sdk` from the VeloRS source repository.
+
+
+---
+
+## VeloRS RTP
+
+A separate random-teleport plugin is available in the [`rtp/` directory](rtp/README.md).
+
+- Command: `/rtp [radius]`
+- Configurable radius and cooldown
+- Random landing selection with block checks
+- Linux and Windows build workflow
+
+See [RTP installation instructions](rtp/README.md).
