@@ -70,8 +70,11 @@ impl Plugin for Rtp {
         }
 
         let (origin_x, origin_y, origin_z) = cmd.sender.position;
-        if !origin_x.is_finite() || !origin_z.is_finite() {
-            return Err("§cYour current position is unavailable.".into());
+        if !origin_x.is_finite() || !origin_z.is_finite()
+            || origin_x < -29_999_000.0 || origin_x > 29_999_000.0
+            || origin_z < -29_999_000.0 || origin_z > 29_999_000.0
+        {
+            return Err("§cYour current position is unavailable or outside world bounds.".into());
         }
 
         let mut seed = now
