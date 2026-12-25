@@ -227,11 +227,11 @@ fn find_safe_y(
     dimension: i32,
     min_y: i64,
     max_y: i64,
+    player_y: i64,
 ) -> Option<i64> {
-    // Scan from the configured ceiling down; feet and head must be air,
-    // while the block below must be a non-hazardous likely-solid surface.
-    // Reserve two valid blocks above the ground for the player's body.
-    let top_ground_y = max_y.min(317);
+    // Scan from 64 blocks above the player, bounded by configured/world
+    // height, to avoid unnecessary host calls at every candidate.
+    let top_ground_y = max_y.min(317).min(player_y.saturating_add(64));
     for ground_y in (min_y..=top_ground_y).rev() {
         let feet_y = ground_y + 1;
         let head_y = ground_y + 2;
