@@ -1,0 +1,15 @@
+# Minimum distance from your current location (blocks).
+min_radius = 250
+
+# Maximum distance from your current location (blocks).
+max_radius = 3000
+
+# Cooldown between successful teleports (seconds).
+cooldown_seconds = 300
+
+# Number of random locations to test before giving up.
+attempts = 24
+
+# Vertical scan bounds. VeloRS block API accepts -64..319.
+min_y = -64
+max_y = 319
