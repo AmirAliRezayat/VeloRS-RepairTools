@@ -108,6 +108,9 @@ impl Plugin for Rtp {
                 if result.get("error").is_some() {
                     return Err(format!("§cTeleport failed: {}", result["error"]));
                 }
+                if result.get("queued").and_then(Value::as_bool) != Some(true) {
+                    return Err("§cThe server did not accept the teleport request.".into());
+                }
 
                 ctx.kv_set(&key, json!(now));
                 ctx.send_title(
