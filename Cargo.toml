@@ -1,0 +1,19 @@
+[package]
+name = "velors-repair-tools"
+version = "1.0.0"
+edition = "2021"
+authors = ["amiralirezayat"]
+description = "Repair the selected damageable tool in VeloRS."
+
+[lib]
+name = "velors_repair_tools"
+crate-type = ["cdylib"]
+
+[dependencies]
+velors-plugin-sdk = { git = "https://github.com/velors-mc/VeloRS", package = "velors-plugin-sdk" }
+serde_json = "1"
+
+[profile.release]
+panic = "unwind"
+lto = true
+codegen-units = 1
