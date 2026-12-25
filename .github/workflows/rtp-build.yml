@@ -18,8 +18,10 @@ jobs:
         include:
           - os: ubuntu-latest
             artifact: libvelors_rtp.so
+            manifest: rtp/velors-plugin.toml
           - os: windows-latest
             artifact: velors_rtp.dll
+            manifest: rtp/velors-plugin.windows.toml
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -33,5 +35,5 @@ jobs:
           name: velors-rtp-${{ matrix.os }}
           path: |
             rtp/target/release/${{ matrix.artifact }}
-            rtp/velors-plugin.toml
+            ${{ matrix.manifest }}
             rtp/config.default.toml
