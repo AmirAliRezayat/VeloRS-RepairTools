@@ -1,0 +1,28 @@
+id = "velors-rtp"
+name = "VeloRS RTP"
+version = "1.0.0"
+api = "0.1"
+authors = ["amiralirezayat"]
+description = "Random teleport with cooldown, radius controls and landing checks."
+
+[runtime]
+kind = "native"
+entry = "libvelors_rtp.so"
+
+[[commands]]
+name = "rtp"
+description = "Teleport to a random safe location."
+usage = "/rtp [radius]"
+params = ["radius:integer:optional"]
+
+[permissions."rtp.use"]
+description = "Use /rtp"
+default = "everyone"
+
+[capabilities]
+chat_send = true
+player_read = true
+player_write = true
+world_read = true
+kv = true
+config = true
